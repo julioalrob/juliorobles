@@ -3,5 +3,10 @@
  "web3formsKey": "PEGA_TU_ACCESS_KEY_DE_WEB3FORMS",
  "playlists": [{"name":"Club de las Brasas","id":""},{"name":"Rogada","id":""}],
  "videos": [""],
+ "modes": {
+  "venues": {"photo": "/img/foto2.jpg", "accent": "#f07a4b"},
+  "general": {"photo": "/img/foto3.jpg", "accent": "#19b5c4"},
+  "bodas": {"photo": "/img/foto4.jpg", "accent": "#e7a6b8"}
+ },
  "venues": ["Standard Trinidad","Standard Soho","Madriz","Noma","Terraza Ole","Cobalt Hours","Recyclo Bike Café"]
 }
