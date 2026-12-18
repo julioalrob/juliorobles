@@ -17,8 +17,10 @@ npm run preview   # serve dist/ locally
 ## Structure
 
 - `src/pages/index.astro` — the whole page (markup, styles, scripts).
-- `src/data/content.json` — texts in Spanish (`es`) and English (`en`).
-- `src/data/config.json` — Instagram link, Web3Forms key, playlists, videos, venues.
+- `src/data/content.json` — texts in Spanish (`es`) and English (`en`), including the crossfader
+  texts and service order (`fader`) and the About pop-ups (`about.ctas`).
+- `src/data/config.json` — Instagram link, Web3Forms key, Vinyl Club logo, playlists, videos,
+  venues, and the photo and accent colour of each crossfader mode.
 - `public/img/` — photos, copied as-is to `dist/img/`.
 
 ## Deploy (Cloudflare Pages)
