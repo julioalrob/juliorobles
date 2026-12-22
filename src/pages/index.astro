@@ -138,6 +138,9 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:26px;font-variation-settings
 .car-btn{align-self:start;margin-top:calc(var(--mid,160px) - 23px);width:46px;height:46px;border:1px solid var(--tx);background:none;color:var(--tx);font-size:18px;cursor:pointer;transition:background .3s,color .3s}
 .car-btn:hover{background:var(--tx);color:var(--surface)}
 .car.static .car-btn{visibility:hidden}
+.car-dots{display:none;justify-content:center;gap:8px;margin-top:20px}
+.car-dots span{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .3s var(--ease),background .3s}
+.car-dots span.on{width:20px;background:var(--ac)}
 .soon{color:var(--mut)}
 .gal{columns:3 220px;column-gap:14px}.gal img{width:100%;margin-bottom:14px;display:block;cursor:zoom-in;filter:saturate(.75);transition:filter .4s}.gal img:hover{filter:none}
 
@@ -182,6 +185,7 @@ footer{padding:44px 5vw;text-align:center;color:var(--mut);font-size:13px;letter
  .w1{max-width:70%}.w2{max-width:86%}
  .xf-in{grid-template-columns:auto minmax(0,1fr) auto}
  .car{display:block}.car-btn{display:none}.car-item{width:100%}
+ .car-dots{display:flex}.car.static .car-dots{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
 </style>
@@ -270,6 +274,7 @@ footer{padding:44px 5vw;text-align:center;color:var(--mut);font-size:13px;letter
 <p class="meta"><span set:html={t(c.cur.kind)} /> · <a href={`https://open.spotify.com/playlist/${p.id}`} target="_blank" rel="noopener" set:html={t(c.cur.open)} /></p>
 </article>))}</div>
 <button type="button" class="car-btn" data-dir="1"><span class="vh" set:html={t(c.car.next)} />→</button>
+<div class="car-dots" aria-hidden="true">{cfg.playlists.map((_, i) => <span class={i === 0 ? 'on' : undefined} />)}</div>
 </div>) : <p class="soon" set:html={t(c.cur.soon)} />}
 </section>
 
@@ -289,6 +294,7 @@ footer{padding:44px 5vw;text-align:center;color:var(--mut);font-size:13px;letter
 <p class="meta"><span set:html={t(c.sets.kind)} /> · <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" set:html={t(c.sets.open)} /></p>
 </article>))}</div>
 <button type="button" class="car-btn" data-dir="1"><span class="vh" set:html={t(c.car.next)} />→</button>
+<div class="car-dots" aria-hidden="true">{cfg.videos.map((_, i) => <span class={i === 0 ? 'on' : undefined} />)}</div>
 </div>) : <p class="soon" set:html={t(c.cur.soon)} />}
 </section>
 
@@ -340,14 +346,16 @@ document.querySelectorAll('.media[data-sp],.media[data-yt]').forEach(function(m)
 /* carousels: arrows and counter on top of native scroll-snap */
 var smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 document.querySelectorAll('[data-car]').forEach(function(car){
- var track=car.querySelector('.car-track'),items=track.children;
+ var track=car.querySelector('.car-track'),items=track.children,dots=car.querySelectorAll('.car-dots span');
  var prev=car.querySelector('[data-dir="-1"]'),next=car.querySelector('[data-dir="1"]'),raf=0;
  function step(){return items.length>1?items[1].offsetLeft-items[0].offsetLeft:track.clientWidth}
  function update(){raf=0;car.classList.toggle('static',track.scrollWidth-track.clientWidth<=2);
-  car.style.setProperty('--mid',items[0].querySelector('.media').offsetHeight/2+'px')}
+  car.style.setProperty('--mid',items[0].querySelector('.media').offsetHeight/2+'px');
+  var i=Math.min(items.length-1,Math.round(track.scrollLeft/step()));dots.forEach(function(d,k){d.classList.toggle('on',k===i)})}
  /* past either end, wrap around to the other one */
  prev.onclick=function(){var x=track.scrollLeft;track.scrollTo({left:x<=2?track.scrollWidth:x-step(),behavior:smooth})};
  next.onclick=function(){var x=track.scrollLeft,max=track.scrollWidth-track.clientWidth;track.scrollTo({left:x>=max-2?0:x+step(),behavior:smooth})};
+ track.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(update)},{passive:true});
  addEventListener('resize',update);update();
 });
 /* galería */
