@@ -11,8 +11,9 @@
 ],
 "close":{"es":"Cerrar","en":"Close"}},
 "services":{"tag":{"es":"Servicios","en":"Services"},"title":{"es":"Qué puedo hacer por tu espacio","en":"What I can do for your space"},"items":[[{"es":"Curaduría musical","en":"Music curation"},{"es":"Playlists y programación a la medida de tu venue, tu público y cada franja del día.","en":"Playlists and programming tailored to your venue, your audience and every time of day."}],[{"es":"Eventos y residencias","en":"Events and residencies"},{"es":"Sesiones en vinilo, noches temáticas y formatos del Vinyl Club para tu local.","en":"Vinyl sessions, themed nights and Vinyl Club formats for your venue."}],[{"es":"Eventos privados","en":"Private events"},{"es":"Bodas, cumpleaños y celebraciones de empresa. Repertorio acordado contigo, en vinilo.","en":"Weddings, birthdays and company celebrations. Repertoire agreed with you, on vinyl."}]]},
-"cur":{"tag":{"es":"Curaduría","en":"Curation"},"title":{"es":"Playlists para venues","en":"Playlists for venues"},"load":{"es":"Cargar reproductor","en":"Load player"},"soon":{"es":"Próximamente","en":"Coming soon"}},
-"sets":{"title":{"es":"Sets en vinilo","en":"Vinyl sets"},"load":{"es":"Ver video","en":"Play video"}},
+"cur":{"tag":{"es":"Curaduría","en":"Curation"},"title":{"es":"Playlists para venues","en":"Playlists for venues"},"kind":{"es":"Playlist · Spotify","en":"Playlist · Spotify"},"open":{"es":"Abrir en Spotify","en":"Open in Spotify"},"soon":{"es":"Próximamente","en":"Coming soon"}},
+"sets":{"title":{"es":"Sets en vinilo","en":"Vinyl sets"},"kind":{"es":"Set en vinilo · YouTube","en":"Vinyl set · YouTube"},"open":{"es":"Ver en YouTube","en":"Watch on YouTube"}},
+"car":{"prev":{"es":"Anterior","en":"Previous"},"next":{"es":"Siguiente","en":"Next"},"play":{"es":"Reproducir","en":"Play"}},
 "gal":{"tag":{"es":"Galería","en":"Gallery"},"title":{"es":"En cabina","en":"Behind the decks"}},
 "contact":{"tag":{"es":"Contacto","en":"Contact"},"title":{"es":"Trabajemos juntos","en":"Let’s work together"},"name":{"es":"Nombre","en":"Name"},"interest":{"es":"Me interesa","en":"I’m interested in"},"msg":{"es":"Mensaje","en":"Message"},"send":{"es":"Enviar","en":"Send"},"opts":[{"es":"Curaduría musical","en":"Music curation"},{"es":"Eventos / residencia","en":"Events / residency"},{"es":"Evento privado","en":"Private event"},{"es":"Otro","en":"Other"}]}
 }

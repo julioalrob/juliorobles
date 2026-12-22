@@ -1,9 +1,17 @@
 {
  "instagram": "",
  "web3formsKey": "PEGA_TU_ACCESS_KEY_DE_WEB3FORMS",
- "clubLogo": "",
- "playlists": [{"name":"Club de las Brasas","id":""},{"name":"Rogada","id":""}],
- "videos": [""],
+ "clubLogo": "/img/vinyl-club-logo.png",
+ "playlists": [
+  {"id": "2zYwNw8SrAzxUfjRjKbEG9", "name": "Mornings @ Cobalt Hours", "cover": "/img/playlists/mornings-cobalt-hours.jpg"},
+  {"id": "2wzhWTORCfRZwixpleyTVy", "name": "El Club de las Brasas", "cover": "/img/playlists/club-de-las-brasas.jpg"},
+  {"id": "4u9SAhZYhnT7KXAXzLi48l", "name": "Rogada", "cover": "/img/playlists/rogada.jpg"}
+ ],
+ "videos": [
+  {"id": "8XRWrApsRY4", "title": "Chill Piano House @ Home", "poster": "/img/sets/chill-piano-house.jpg"},
+  {"id": "6Pqt08h21Sw", "title": "Coffee Session", "poster": "/img/sets/coffee-session.jpg"},
+  {"id": "zmEK3yrPL18", "title": "Tech house antes de salir de la casa", "poster": "/img/sets/tech-house.jpg"}
+ ],
  "modes": {
   "venues": {"photo": "/img/foto2.jpg", "accent": "#2a2e2a"},
   "general": {"photo": "/img/foto3.jpg", "accent": "#34503f"},

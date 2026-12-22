@@ -32,3 +32,16 @@ npm run preview   # serve dist/ locally
 | Build output directory | `dist`          |
 
 Cloudflare reads the Node version from `.nvmrc`.
+
+## YouTube thumbnails
+
+`design/thumbnail.html` is a 1280×720 template in the site's style. To add or change one, edit the
+list at the top of `design/render-thumbnails.mjs` and run:
+
+```bash
+node design/render-thumbnails.mjs
+```
+
+It writes `design/thumbnails/<slug>.jpg` (1920×1080, upload these to YouTube) and
+`public/img/sets/<slug>.jpg` (the video posters on the site). It uses the Microsoft Edge installed
+on Windows; set `EDGE` to another Chromium path if needed.
