@@ -10,9 +10,9 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
 const THUMBS = [
-  { slug: 'chill-piano-house', a: 'Chill Piano', b: 'House', sub: '@ Home', photo: 'foto5', ac: '#34503f' },
-  { slug: 'coffee-session', a: 'Coffee', b: 'Session', sub: 'Vinyl session', photo: 'foto2', ac: '#6c703d' },
-  { slug: 'tech-house', a: 'Tech', b: 'House', sub: 'Antes de salir de casa', photo: 'foto1', ac: '#2a2e2a' },
+  { slug: 'chill-piano-house', a: 'Chill Piano', b: 'House', sub: '@ Home', ac: '#34503f' },
+  { slug: 'coffee-session', a: 'Coffee', b: 'Session', sub: 'Vinyl session', ac: '#6c703d' },
+  { slug: 'tech-house', a: 'Tech', b: 'House', sub: 'Antes de salir de casa', ac: '#2a2e2a' },
 ];
 
 const EDGE = process.env.EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
@@ -41,7 +41,7 @@ try {
   mkdirSync(join(root, 'public/img/sets'), { recursive: true });
 
   for (const t of THUMBS) {
-    const q = new URLSearchParams({ a: t.a, b: t.b, sub: t.sub, photo: t.photo, ac: t.ac });
+    const q = new URLSearchParams({ a: t.a, b: t.b, sub: t.sub, ac: t.ac });
     await send('Page.navigate', { url: `${template}?${q}` });
     await sleep(1200);
     await send('Runtime.evaluate', { expression: 'document.fonts.ready', awaitPromise: true });

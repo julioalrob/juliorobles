@@ -116,16 +116,17 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:26px;font-variation-settings
 .card{background:var(--surface);padding:34px 30px}
 .card h3{font-size:24px;margin-bottom:12px}.card p{color:var(--mut);font-size:15px}
 /* carousels: native horizontal scroll with snap, so touch swipe just works */
-.car-track{position:relative;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px}
+.car{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px}
+.car-track{position:relative;display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px}
 .car-track::-webkit-scrollbar{display:none}
 .car-track:focus-visible{outline:1px solid var(--ac);outline-offset:6px}
 .car-item{flex:0 0 auto;scroll-snap-align:start}
-.car-item.vid{width:min(640px,86%)}
-.car-item.pl{width:min(400px,78%)}
+.car-item{width:calc((100% - 32px) / 2)}
 .media{position:relative;background:var(--panel);overflow:hidden}
 .vid .media{aspect-ratio:16/9;border:1px solid var(--line)}
-.vid .play{place-items:end;padding:0 11.5% 11% 0}
-.pl .media{aspect-ratio:1;min-height:352px}
+.vid .play{place-items:end;padding:0 4% 6% 0}
+.pl .media{aspect-ratio:1}
+.pl .media.on{aspect-ratio:auto}
 .media img,.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .media img{transition:transform .8s var(--ease)}
 .play{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
@@ -134,12 +135,9 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:26px;font-variation-settings
 .play:focus-visible{outline:2px solid var(--ac);outline-offset:-6px}
 .car-item h3{font-size:22px;margin:18px 0 6px}
 .meta{font-size:13px;color:var(--mut)}.meta a{color:var(--mut)}
-.car-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:22px}
-.car-count{font:500 12px var(--sans);letter-spacing:.18em;color:var(--mut);margin-right:10px}
-.car-nav button{width:46px;height:46px;border:1px solid var(--tx);background:none;color:var(--tx);font-size:18px;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
-.car-nav button:hover:not(:disabled){background:var(--tx);color:var(--surface)}
-.car-nav button:disabled{opacity:.25;cursor:default}
-.car.static .car-nav{display:none}
+.car-btn{align-self:start;margin-top:calc(var(--mid,160px) - 23px);width:46px;height:46px;border:1px solid var(--tx);background:none;color:var(--tx);font-size:18px;cursor:pointer;transition:background .3s,color .3s}
+.car-btn:hover{background:var(--tx);color:var(--surface)}
+.car.static .car-btn{visibility:hidden}
 .soon{color:var(--mut)}
 .gal{columns:3 220px;column-gap:14px}.gal img{width:100%;margin-bottom:14px;display:block;cursor:zoom-in;filter:saturate(.75);transition:filter .4s}.gal img:hover{filter:none}
 
@@ -183,6 +181,7 @@ footer{padding:44px 5vw;text-align:center;color:var(--mut);font-size:13px;letter
  .pop-in{grid-template-columns:1fr;min-height:0}.pop-in>img{height:220px}.pop-tx{padding:32px 26px}
  .w1{max-width:70%}.w2{max-width:86%}
  .xf-in{grid-template-columns:auto minmax(0,1fr) auto}
+ .car{display:block}.car-btn{display:none}.car-item{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
 </style>
@@ -260,6 +259,7 @@ footer{padding:44px 5vw;text-align:center;color:var(--mut);font-size:13px;letter
 <h2 id="cur-t" set:html={t(c.cur.title)} />
 {cfg.playlists.length ? (
 <div class="car" data-car>
+<button type="button" class="car-btn" data-dir="-1"><span class="vh" set:html={t(c.car.prev)} />←</button>
 <div class="car-track" tabindex="0" role="group" aria-labelledby="cur-t">{cfg.playlists.map(p => (
 <article class="car-item pl">
 <div class="media" data-sp={p.id} data-title={p.name}>
@@ -269,7 +269,7 @@ footer{padding:44px 5vw;text-align:center;color:var(--mut);font-size:13px;letter
 <h3>{p.name}</h3>
 <p class="meta"><span set:html={t(c.cur.kind)} /> · <a href={`https://open.spotify.com/playlist/${p.id}`} target="_blank" rel="noopener" set:html={t(c.cur.open)} /></p>
 </article>))}</div>
-<div class="car-nav"><span class="car-count" aria-hidden="true"></span><button type="button" data-dir="-1"><span class="vh" set:html={t(c.car.prev)} />←</button><button type="button" data-dir="1"><span class="vh" set:html={t(c.car.next)} />→</button></div>
+<button type="button" class="car-btn" data-dir="1"><span class="vh" set:html={t(c.car.next)} />→</button>
 </div>) : <p class="soon" set:html={t(c.cur.soon)} />}
 </section>
 
@@ -278,6 +278,7 @@ footer{padding:44px 5vw;text-align:center;color:var(--mut);font-size:13px;letter
 <h2 id="sets-t" set:html={t(c.sets.title)} />
 {cfg.videos.length ? (
 <div class="car" data-car>
+<button type="button" class="car-btn" data-dir="-1"><span class="vh" set:html={t(c.car.prev)} />←</button>
 <div class="car-track" tabindex="0" role="group" aria-labelledby="sets-t">{cfg.videos.map(v => (
 <article class="car-item vid">
 <div class="media" data-yt={v.id} data-title={v.title}>
@@ -287,7 +288,7 @@ footer{padding:44px 5vw;text-align:center;color:var(--mut);font-size:13px;letter
 <h3>{v.title}</h3>
 <p class="meta"><span set:html={t(c.sets.kind)} /> · <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" set:html={t(c.sets.open)} /></p>
 </article>))}</div>
-<div class="car-nav"><span class="car-count" aria-hidden="true"></span><button type="button" data-dir="-1"><span class="vh" set:html={t(c.car.prev)} />←</button><button type="button" data-dir="1"><span class="vh" set:html={t(c.car.next)} />→</button></div>
+<button type="button" class="car-btn" data-dir="1"><span class="vh" set:html={t(c.car.next)} />→</button>
 </div>) : <p class="soon" set:html={t(c.cur.soon)} />}
 </section>
 
@@ -334,19 +335,19 @@ document.querySelectorAll('.media[data-sp],.media[data-yt]').forEach(function(m)
   var f=document.createElement('iframe');f.title=m.dataset.title;f.allowFullscreen=true;
   f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
   f.src=m.dataset.sp?'https://open.spotify.com/embed/playlist/'+m.dataset.sp+'?utm_source=generator':'https://www.youtube-nocookie.com/embed/'+m.dataset.yt+'?autoplay=1&rel=0';
+  if(m.dataset.sp){m.classList.add('on');m.style.height=Math.max(352,m.offsetWidth)+'px'}
   m.replaceChildren(f);f.focus()}});
 /* carousels: arrows and counter on top of native scroll-snap */
 var smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 document.querySelectorAll('[data-car]').forEach(function(car){
- var track=car.querySelector('.car-track'),items=track.children,count=car.querySelector('.car-count');
+ var track=car.querySelector('.car-track'),items=track.children;
  var prev=car.querySelector('[data-dir="-1"]'),next=car.querySelector('[data-dir="1"]'),raf=0;
  function step(){return items.length>1?items[1].offsetLeft-items[0].offsetLeft:track.clientWidth}
- function update(){raf=0;var max=track.scrollWidth-track.clientWidth,x=track.scrollLeft;
-  var i=x>=max-2?items.length-1:Math.round(x/step());
-  count.textContent=(i+1)+' / '+items.length;prev.disabled=x<=2;next.disabled=x>=max-2;car.classList.toggle('static',max<=2)}
- prev.onclick=function(){track.scrollBy({left:-step(),behavior:smooth})};
- next.onclick=function(){track.scrollBy({left:step(),behavior:smooth})};
- track.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(update)},{passive:true});
+ function update(){raf=0;car.classList.toggle('static',track.scrollWidth-track.clientWidth<=2);
+  car.style.setProperty('--mid',items[0].querySelector('.media').offsetHeight/2+'px')}
+ /* past either end, wrap around to the other one */
+ prev.onclick=function(){var x=track.scrollLeft;track.scrollTo({left:x<=2?track.scrollWidth:x-step(),behavior:smooth})};
+ next.onclick=function(){var x=track.scrollLeft,max=track.scrollWidth-track.clientWidth;track.scrollTo({left:x>=max-2?0:x+step(),behavior:smooth})};
  addEventListener('resize',update);update();
 });
 /* galería */
